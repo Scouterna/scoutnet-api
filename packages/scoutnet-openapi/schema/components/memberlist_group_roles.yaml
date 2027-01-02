@@ -1,0 +1,355 @@
+type: object
+description: |
+  Group roles keyed first by group ID and then by role ID. The listed role IDs
+  and keys were observed in the sample; additional role IDs are accepted.
+additionalProperties:
+  type: object
+  description: Role assignments keyed by role ID.
+  properties:
+    '6':
+      type: object
+      description: Kårordförande
+      properties:
+        role_id:
+          type: integer
+          const: 6
+        role_key:
+          type: string
+          const: leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '7':
+      type: object
+      description: Vice kårordförande
+      properties:
+        role_id:
+          type: integer
+          const: 7
+        role_key:
+          type: string
+          const: vice_leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '8':
+      type: object
+      description: Kårkassör
+      properties:
+        role_id:
+          type: integer
+          const: 8
+        role_key:
+          type: string
+          const: treasurer
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '9':
+      type: object
+      description: Medlemsregistrerare
+      properties:
+        role_id:
+          type: integer
+          const: 9
+        role_key:
+          type: string
+          const: member_registrar
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '10':
+      type: object
+      description: Kårsekreterare
+      properties:
+        role_id:
+          type: integer
+          const: 10
+        role_key:
+          type: string
+          const: secretary
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '11':
+      type: object
+      description: Kårpostmottagare
+      properties:
+        role_id:
+          type: integer
+          const: 11
+        role_key:
+          type: string
+          const: mail_recipient
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '13':
+      type: object
+      description: Köansvarig
+      properties:
+        role_id:
+          type: integer
+          const: 13
+        role_key:
+          type: string
+          const: queue_manager
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '14':
+      type: object
+      description: Nyanmälningar
+      properties:
+        role_id:
+          type: integer
+          const: 14
+        role_key:
+          type: string
+          const: new_registrations
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '15':
+      type: object
+      description: Kårstyrelseledamot
+      properties:
+        role_id:
+          type: integer
+          const: 15
+        role_key:
+          type: string
+          const: board_member
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '16':
+      type: object
+      description: Kårstyrelsesuppleant
+      properties:
+        role_id:
+          type: integer
+          const: 16
+        role_key:
+          type: string
+          const: deputy_director
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '17':
+      type: object
+      description: Bidragsombud
+      properties:
+        role_id:
+          type: integer
+          const: 17
+        role_key:
+          type: string
+          const: grants_agent
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '18':
+      type: object
+      description: Kårutbildare
+      properties:
+        role_id:
+          type: integer
+          const: 18
+        role_key:
+          type: string
+          const: trainer
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '29':
+      type: object
+      description: Lokalansvarig
+      properties:
+        role_id:
+          type: integer
+          const: 29
+        role_key:
+          type: string
+          const: location_manager
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '30':
+      type: object
+      description: Redaktör
+      properties:
+        role_id:
+          type: integer
+          const: 30
+        role_key:
+          type: string
+          const: editor
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '31':
+      type: object
+      description: Utmanarscoutrepresentant
+      properties:
+        role_id:
+          type: integer
+          const: 31
+        role_key:
+          type: string
+          const: scout_challenge_rep
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '36':
+      type: object
+      description: Webbansvarig
+      properties:
+        role_id:
+          type: integer
+          const: 36
+        role_key:
+          type: string
+          const: webmaster
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '121':
+      type: object
+      description: Valberedning
+      properties:
+        role_id:
+          type: integer
+          const: 121
+        role_key:
+          type: string
+          const: nomination_committee
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '134':
+      type: object
+      description: Arrangemangsansvarig
+      properties:
+        role_id:
+          type: integer
+          const: 134
+        role_key:
+          type: string
+          const: project_admin
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '136':
+      type: object
+      description: IT-ansvarig
+      properties:
+        role_id:
+          type: integer
+          const: 136
+        role_key:
+          type: string
+          const: it_manager
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '267':
+      type: object
+      description: Lägeransvarig
+      properties:
+        role_id:
+          type: integer
+          const: 267
+        role_key:
+          type: string
+          const: group_camp_leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '281':
+      type: object
+      description: Lägerkommitté
+      properties:
+        role_id:
+          type: integer
+          const: 281
+        role_key:
+          type: string
+          const: group_camp_committee
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '351':
+      type: object
+      description: Lokalkommitté
+      properties:
+        role_id:
+          type: integer
+          const: 351
+        role_key:
+          type: string
+          const: scout_hall_committee
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '1238':
+      type: object
+      description: Registerutdragsadmin
+      properties:
+        role_id:
+          type: integer
+          const: 1238
+        role_key:
+          type: string
+          const: police_check_admin
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '1409':
+      type: object
+      description: Övrig ledare
+      properties:
+        role_id:
+          type: integer
+          const: 1409
+        role_key:
+          type: string
+          const: inactive_leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+  additionalProperties:
+    type: object
+    properties:
+      role_id:
+        type: integer
+      role_key:
+        type: string
+      role_name:
+        type: string
+        description: Role name
+    additionalProperties: true

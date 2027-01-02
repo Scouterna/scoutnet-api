@@ -1,0 +1,7 @@
+type: object
+description: Member-list field containing a URL.
+properties:
+  value:
+    type: string
+    format: uri
+    description: URL to the member's avatar image.

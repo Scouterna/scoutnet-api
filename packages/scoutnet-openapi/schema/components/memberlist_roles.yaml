@@ -1,0 +1,42 @@
+type: object
+description: Member roles, either an empty list or a map of role scopes and assignments.
+properties:
+  value:
+    description: |
+      Roles may be an empty array or an object keyed by role scope. The
+      `group`, `troop`, and `patrol` scopes use the corresponding schemas.
+      Other scopes are accepted using the same scope-ID-to-role-ID structure.
+    oneOf:
+      - type: array
+        items: {}
+      - type: object
+        properties:
+          group:
+            $ref: ./memberlist_group_roles.yaml
+          troop:
+            $ref: ./memberlist_troop_roles.yaml
+          patrol:
+            $ref: ./memberlist_patrol_roles.yaml
+        additionalProperties:
+          type: object
+          description: Unlisted scope, keyed by scope ID.
+          additionalProperties:
+            type: object
+            description: Role assignments keyed by role ID.
+            additionalProperties:
+              type: object
+              properties:
+                role_id:
+                  type: integer
+                role_key:
+                  type: string
+                role_name:
+                  type: string
+              required:
+                - role_id
+                - role_key
+              additionalProperties: true
+  raw_value:
+    type: [string, 'null']
+    description: Machine-readable value when the field has one.
+additionalProperties: false

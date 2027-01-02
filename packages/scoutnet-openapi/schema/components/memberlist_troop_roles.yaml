@@ -1,0 +1,77 @@
+type: object
+description: |
+  Troop roles keyed first by troop ID and then by role ID. A troop ID can be
+  any value and is unique within the group containing the troop. The listed
+  role IDs and keys were observed in the sample; additional role IDs are
+  accepted.
+additionalProperties:
+  type: object
+  description: Role assignments keyed by role ID.
+  properties:
+    '2':
+      type: object
+      description: Avdelningsledare
+      properties:
+        role_id:
+          type: integer
+          const: 2
+        role_key:
+          type: string
+          const: leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '3':
+      type: object
+      description: Ledare
+      properties:
+        role_id:
+          type: integer
+          const: 3
+        role_key:
+          type: string
+          const: other_leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '5':
+      type: object
+      description: Assisterande ledare
+      properties:
+        role_id:
+          type: integer
+          const: 5
+        role_key:
+          type: string
+          const: assistant_leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '96':
+      type: object
+      description: Avdelningsadministratör
+      properties:
+        role_id:
+          type: integer
+          const: 96
+        role_key:
+          type: string
+          const: member_registrar
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+  additionalProperties:
+    type: object
+    properties:
+      role_id:
+        type: integer
+      role_key:
+        type: string
+      role_name:
+        type: string
+        description: Role name
+    additionalProperties: true

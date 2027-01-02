@@ -1,0 +1,47 @@
+type: object
+description: |
+  Patrol roles keyed first by patrol ID and then by role ID. The listed role
+  IDs and keys were observed in the sample; additional role IDs are accepted.
+additionalProperties:
+  type: object
+  description: Role assignments keyed by role ID.
+  properties:
+    '1':
+      type: object
+      description: Patrulledare
+      properties:
+        role_id:
+          type: integer
+          const: 1
+        role_key:
+          type: string
+          const: leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+    '405':
+      type: object
+      description: Vice patrulledare
+      properties:
+        role_id:
+          type: integer
+          const: 405
+        role_key:
+          type: string
+          const: vice_leader
+        role_name:
+          type: string
+          description: Role name
+      additionalProperties: true
+  additionalProperties:
+    type: object
+    properties:
+      role_id:
+        type: integer
+      role_key:
+        type: string
+      role_name:
+        type: string
+        description: Role name
+    additionalProperties: true

@@ -1,9 +1,12 @@
 get:
   summary: Get a detailed list of all group members
   description: |
-    Returns a full member list for the authenticated group. By default returns
-    active members; use `waiting` and/or `awaiting_approval` query parameters to
-    include members in those states instead.
+    Returns a full member list for the authenticated group. By default, returns
+    active members. Set `waiting=1` to return only members on the waiting list.
+    The `awaiting_approval` parameter is valid only when `waiting=1` is also
+    set. Member fields vary depending on member data and group configuration.
+    The `labels` map can contain labels for fields that are not present on
+    every member.
   operationId: getGroupMemberlist
   tags:
     - group
@@ -14,17 +17,21 @@ get:
         type: integer
         enum: [1]
       required: false
-      description: Include members on the waiting list.
+      description: When set to 1, return only members on the waiting list.
     - in: query
       name: awaiting_approval
       schema:
         type: integer
         enum: [1]
       required: false
-      description: Include members awaiting approval.
+      description: |
+        Include members awaiting approval. Valid only when `waiting=1` is also
+        provided.
   responses:
     '200':
-      description: Member list with translated labels.
+      description: |
+        Member list with translated labels. The data map is keyed by member
+        number. Member fields are optional and can vary between members.
       content:
         application/json:
           schema:
@@ -33,63 +40,245 @@ get:
               data:
                 type: object
                 description: Keyed by member number.
+                example:
+                  '12345678':
+                    member_no:
+                      value: '12345678'
+                    first_name:
+                      value: Example
                 additionalProperties:
                   type: object
                   properties:
                     member_no:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Medlemsnummer'
+                      $ref: ../components/member_no.yaml
                     first_name:
+                      description: 'Förnamn'
                       $ref: ../components/memberlist_field.yaml
                     last_name:
+                      description: 'Efternamn'
                       $ref: ../components/memberlist_field.yaml
                     ssno:
+                      description: 'Personnummer'
                       $ref: ../components/memberlist_field.yaml
                     date_of_birth:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Födelsedatum'
+                      $ref: ../components/memberlist_date.yaml
                     status:
+                      description: 'Status'
                       $ref: ../components/memberlist_field.yaml
                     created_at:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Registrerad Scouterna'
+                      $ref: ../components/memberlist_date.yaml
                     confirmed_at:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Startdatum Kår'
+                      $ref: ../components/memberlist_date.yaml
                     group:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Kår'
+                      $ref: ../components/memberlist_identifier.yaml
                     unit:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Avdelning'
+                      $ref: ../components/memberlist_identifier.yaml
                     unit_type:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Enhetstyp'
+                      $ref: ../components/memberlist_identifier.yaml
                     sex:
+                      description: 'Kön'
                       $ref: ../components/memberlist_field.yaml
                     address_1:
+                      description: 'Adress'
                       $ref: ../components/memberlist_field.yaml
                     postcode:
+                      description: 'Postnummer'
                       $ref: ../components/memberlist_field.yaml
                     town:
+                      description: 'Postort'
                       $ref: ../components/memberlist_field.yaml
                     country:
+                      description: 'Land'
                       $ref: ../components/memberlist_field.yaml
                     email:
+                      description: 'Primär e-postadress'
                       $ref: ../components/memberlist_field.yaml
                     prev_term:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Föregående termins betalningstatus'
+                      $ref: ../components/memberlist_payment_status.yaml
                     current_term:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Nuvarande termins betalningstatus'
+                      $ref: ../components/memberlist_payment_status.yaml
                     current_term_due_date:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Medlemsavgift förfallodatum'
+                      $ref: ../components/memberlist_due_date.yaml
                     kid:
+                      description: 'Kid'
                       $ref: ../components/memberlist_field.yaml
                     roles:
+                      description: 'Roller'
+                      $ref: ../components/memberlist_roles.yaml
+                    nickname:
+                      description: 'Smeknamn'
+                      $ref: ../components/memberlist_field.yaml
+                    section:
+                      description: 'Sektion'
+                      $ref: ../components/memberlist_field.yaml
+                    note:
+                      description: 'Noteringar'
+                      $ref: ../components/memberlist_field.yaml
+                    patrol:
+                      description: 'Patrull'
+                      $ref: ../components/memberlist_identifier.yaml
+                    unit_role:
+                      deprecated: true
+                      description: 'Avdelningsroll. Utfasad; använd roll informationi roles i stället.'
+                      $ref: ../components/memberlist_field.yaml
+                    group_role:
+                      deprecated: true
+                      description: 'Kårfunktion. Utfasad; använd roll informationi roles i stället.'
+                      $ref: ../components/memberlist_field.yaml
+                    address_co:
+                      description: 'c/o'
                       $ref: ../components/memberlist_field.yaml
                     waiting_since:
-                      $ref: ../components/memberlist_field.yaml
+                      description: 'Ködatum för väntelista'
+                      $ref: ../components/memberlist_date.yaml
                     awaiting_approval:
+                      description: 'Väntar på godkännande'
                       $ref: ../components/memberlist_field.yaml
+                    address_2:
+                      description: 'Adress, rad 2'
+                      $ref: ../components/memberlist_field.yaml
+                    address_3:
+                      description: 'Adress, rad 3'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_alt_email:
+                      description: 'Alternativ e-post'
+                      $ref: ../components/memberlist_field.yaml
+                    'contact_scouterna-email':
+                      description: 'Scouterna.se e-post adress. Om medlemmen har ett uppdrag i Scouterna så kan medlemmen ha en Scouterna.se e-postadress.'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_mobile_phone:
+                      description: 'Mobiltelefon'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_home_phone:
+                      description: 'Hemtelefon'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_mothers_name:
+                      description: 'Anhörig 1 namn'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_email_mum:
+                      description: 'Anhörig 1 e-post'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_mobile_mum:
+                      description: 'Anhörig 1 mobiltelefon'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_telephone_mum:
+                      description: 'Anhörig 1 hemtelefon'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_fathers_name:
+                      description: 'Anhörig 2 namn'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_email_dad:
+                      description: 'Anhörig 2 e-post'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_mobile_dad:
+                      description: 'Anhörig 2 mobiltelefon'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_telephone_dad:
+                      description: 'Anhörig 2 hemtelefon'
+                      $ref: ../components/memberlist_field.yaml
+                    contact_leader_interest:
+                      description: 'Jag kan hjälpa till!'
+                      $ref: ../components/memberlist_field.yaml
+                    prev_term_due_date:
+                      description: 'Medlemsavgift förfallodatum'
+                      $ref: ../components/memberlist_due_date.yaml
+                    latest_police_check:
+                      description: 'Registerutdrag uppvisat'
+                      $ref: ../components/memberlist_date.yaml
+                    pc_course_89:
+                      description: 'Trygga möten genomfört'
+                      $ref: ../components/memberlist_date.yaml
+                    avatar_updated:
+                      description: 'Bild (Senast uppdaterad datum)'
+                      $ref: ../components/memberlist_date.yaml
+                    avatar_url:
+                      description: 'Bild (URL)'
+                      $ref: ../components/memberlist_url.yaml
+                  required:
+                    - member_no
                   additionalProperties:
                     $ref: ../components/memberlist_field.yaml
               labels:
                 type: object
-                description: Translated column labels keyed by field name.
+                description: |
+                  Translated column labels keyed by field name. This may include
+                  fields omitted from individual member objects.
+                example:
+                  member_no: Member number
+                  first_name: First name
+                  status: Status
                 additionalProperties:
                   type: string
+          examples:
+            memberlist:
+              summary: Members with optional fields and role values
+              value:
+                data:
+                  '12345678':
+                    member_no:
+                      value: '12345678'
+                    first_name:
+                      value: Example
+                    last_name:
+                      value: Member
+                    status:
+                      raw_value: '2'
+                      value: Active
+                    patrol:
+                      raw_value: '9123'
+                      value: Example patrol
+                    prev_term:
+                      raw_value: paid
+                      value: Betald
+                    prev_term_due_date:
+                      value: '2026-06-30'
+                    current_term:
+                      raw_value: paid
+                      value: Betald
+                    current_term_due_date:
+                      value: '2026-09-31'
+                    contact_mobile_phone:
+                      value: '0700000000'
+                    roles:
+                      value:
+                        patrol:
+                          '9123':
+                            '405':
+                              role_id: 405
+                              role_key: vice_leader
+                              role_name: Assistant patrol leader
+                  '87654321':
+                    member_no:
+                      value: '87654321'
+                    first_name:
+                      value: Example
+                    last_name:
+                      value: Member
+                    prev_term:
+                      raw_value: not_invoiced
+                      value: Faktura inte skickad
+                    current_term:
+                      raw_value: not_due_unpaid
+                      value: 'Obetald, ej förfallen'
+                    current_term_due_date:
+                      value: '2026-10-31'
+                    roles:
+                      value: []
+                labels:
+                  member_no: Member number
+                  first_name: First name
+                  status: Status
+                  patrol: Patrol
+                  address_3: Address, line 3
     '401':
       $ref: ../responses/not_authorized.yaml
