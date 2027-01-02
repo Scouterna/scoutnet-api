@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
   pull-requests: write
 
 jobs:
@@ -31,3 +32,4 @@ jobs:
           fail_on_error: false
           minimum_score: 0
           ruleset: vacuum-ruleset.yaml
+          post_comment: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
