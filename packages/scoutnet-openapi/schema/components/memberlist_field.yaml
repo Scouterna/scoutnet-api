@@ -1,5 +1,15 @@
 type: object
 properties:
-  value: {}
+  value:
+    description: |
+      Display value for the field. Most member-list fields are strings; fields
+      such as `roles` can contain an array or an object.
+    oneOf:
+      - type: string
+      - type: array
+        items: {}
+      - type: object
+        additionalProperties: true
   raw_value:
-    type: string
+    type: [string, 'null']
+    description: Machine-readable value when the field has one.

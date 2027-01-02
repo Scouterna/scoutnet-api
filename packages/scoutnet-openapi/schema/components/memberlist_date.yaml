@@ -1,0 +1,7 @@
+type: object
+description: Member-list field containing an ISO 8601 date.
+properties:
+  value:
+    type: string
+    format: date
+    description: ISO 8601 date without a time component.

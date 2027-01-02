@@ -1,0 +1,9 @@
+type: object
+description: Member-list field containing a name and its identifier.
+properties:
+  value:
+    type: string
+    description: Name
+  raw_value:
+    type: string
+    description: Identifier

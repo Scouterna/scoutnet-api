@@ -1,0 +1,16 @@
+type: object
+description: Membership payment status, with a machine-readable code and localized display value.
+properties:
+  raw_value:
+    type: string
+    description: |
+      Machine-readable payment status code. Examples include:
+
+        `paid`, `not_invoiced`, `transferred`,
+        `not_due_part_paid`, `not_due_reminded`,
+        `not_due_unpaid`, `unpaid_overdue_reminded`, `unpaid_partial_paid`
+
+      These examples are not an exhaustive list.
+  value:
+    type: string
+    description: Localized, human-readable payment status.

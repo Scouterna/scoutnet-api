@@ -1,0 +1,12 @@
+type: object
+description: Member number field. The number is unique to each member.
+properties:
+  value:
+    type: string
+    pattern: '^[0-9]+$'
+    description: Unsigned member number represented as a decimal string.
+  raw_value:
+    type: string
+    description: Machine-readable value when the field has one.
+required:
+  - value
